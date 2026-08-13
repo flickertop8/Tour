@@ -19,11 +19,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddComment
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -57,7 +59,8 @@ import com.example.ui.theme.TextSecondary
 @Composable
 fun SupportScreen(
     tickets: List<SupportTicket>,
-    onSubmitTicket: (subject: String, category: String, description: String) -> Unit
+    onSubmitTicket: (subject: String, category: String, description: String) -> Unit,
+    onBackClick: (() -> Unit)? = null
 ) {
     var showTicketDialog by remember { mutableStateOf(false) }
 
@@ -74,12 +77,20 @@ fun SupportScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "🎧 Support & Help Desk",
-                color = TextPrimary,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Black
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onBackClick != null) {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
+                Text(
+                    text = "🎧 Support & Help Desk",
+                    color = TextPrimary,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Black
+                )
+            }
 
             Button(
                 onClick = { showTicketDialog = true },

@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CardGiftcard
 import androidx.compose.material.icons.filled.ConfirmationNumber
 import androidx.compose.material.icons.filled.ContentCopy
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.GroupAdd
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -59,7 +61,8 @@ import com.example.ui.theme.TextSecondary
 fun RewardsScreen(
     userProfile: UserProfile?,
     onClaimDailyReward: () -> Unit,
-    onRedeemCoupon: (code: String) -> Unit
+    onRedeemCoupon: (code: String) -> Unit,
+    onBackClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     var couponText by remember { mutableStateOf("") }
@@ -73,12 +76,23 @@ fun RewardsScreen(
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = "🎁 Rewards & Referral Center",
-            color = TextPrimary,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Black
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (onBackClick != null) {
+                IconButton(onClick = onBackClick) {
+                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                }
+                Spacer(modifier = Modifier.width(4.dp))
+            }
+            Text(
+                text = "🎁 Rewards & Referral Center",
+                color = TextPrimary,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Black
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 

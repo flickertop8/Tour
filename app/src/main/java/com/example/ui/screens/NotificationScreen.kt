@@ -16,8 +16,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +35,10 @@ import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 @Composable
-fun NotificationScreen(notifications: List<NotificationItem>) {
+fun NotificationScreen(
+    notifications: List<NotificationItem>,
+    onBackClick: (() -> Unit)? = null
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -42,12 +47,23 @@ fun NotificationScreen(notifications: List<NotificationItem>) {
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = "🔔 Push Notifications",
-            color = TextPrimary,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Black
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (onBackClick != null) {
+                IconButton(onClick = onBackClick) {
+                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+            }
+            Text(
+                text = "🔔 Push Notifications",
+                color = TextPrimary,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Black
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 

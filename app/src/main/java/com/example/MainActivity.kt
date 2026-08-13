@@ -73,6 +73,7 @@ fun MainAppScreen(viewModel: TournamentViewModel) {
     val supportTickets by viewModel.supportTickets.collectAsState()
     val myTeam by viewModel.myTeam.collectAsState()
     val teamMembers by viewModel.teamMembers.collectAsState()
+    val transactions by viewModel.transactions.collectAsState()
     val userMessage by viewModel.userMessage.collectAsState()
 
     val searchQuery by viewModel.searchQuery.collectAsState()
@@ -147,14 +148,18 @@ fun MainAppScreen(viewModel: TournamentViewModel) {
                     )
                 }
                 SubScreen.NOTIFICATIONS -> {
-                    NotificationScreen(notifications = notifications)
+                    NotificationScreen(
+                        notifications = notifications,
+                        onBackClick = { currentSubScreen = SubScreen.MAIN }
+                    )
                 }
                 SubScreen.SUPPORT -> {
                     SupportScreen(
                         tickets = supportTickets,
                         onSubmitTicket = { subj, cat, desc ->
                             viewModel.submitSupportTicket(subj, cat, desc)
-                        }
+                        },
+                        onBackClick = { currentSubScreen = SubScreen.MAIN }
                     )
                 }
                 SubScreen.TEAM -> {
@@ -163,7 +168,8 @@ fun MainAppScreen(viewModel: TournamentViewModel) {
                         teamMembers = teamMembers,
                         onCreateTeam = { name, tag ->
                             viewModel.createTeam(name, tag)
-                        }
+                        },
+                        onBackClick = { currentSubScreen = SubScreen.MAIN }
                     )
                 }
                 SubScreen.LEADERBOARD -> {
@@ -176,14 +182,16 @@ fun MainAppScreen(viewModel: TournamentViewModel) {
                         },
                         getLeaderboardFlow = { tf, type ->
                             viewModel.getLeaderboard(tf, type)
-                        }
+                        },
+                        onBackClick = { currentSubScreen = SubScreen.MAIN }
                     )
                 }
                 SubScreen.REWARDS -> {
                     RewardsScreen(
                         userProfile = userProfile,
                         onClaimDailyReward = { viewModel.claimDailyReward() },
-                        onRedeemCoupon = { code -> viewModel.redeemCoupon(code) }
+                        onRedeemCoupon = { code -> viewModel.redeemCoupon(code) },
+                        onBackClick = { currentSubScreen = SubScreen.MAIN }
                     )
                 }
                 SubScreen.MAIN -> {
@@ -238,7 +246,7 @@ fun MainAppScreen(viewModel: TournamentViewModel) {
                         NavigationTab.WALLET -> {
                             WalletScreen(
                                 userProfile = userProfile,
-                                transactions = viewModel.transactions.collectAsState().value,
+                                transactions = transactions,
                                 onSubmitDeposit = { amount, method, senderNum, trxId ->
                                     viewModel.submitDepositRequest(amount, method, senderNum, trxId)
                                 },

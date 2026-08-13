@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.MilitaryTech
@@ -70,7 +71,8 @@ import com.example.ui.theme.TextSecondary
 fun TeamScreen(
     team: Team?,
     teamMembers: List<TeamMember>,
-    onCreateTeam: (name: String, tag: String) -> Unit
+    onCreateTeam: (name: String, tag: String) -> Unit,
+    onBackClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     var showCreateTeamDialog by remember { mutableStateOf(false) }
@@ -88,12 +90,20 @@ fun TeamScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = "🛡️ Squad & Team Hub",
-                color = TextPrimary,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Black
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onBackClick != null) {
+                    IconButton(onClick = onBackClick) {
+                        Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                    }
+                    Spacer(modifier = Modifier.width(4.dp))
+                }
+                Text(
+                    text = "🛡️ Squad & Team Hub",
+                    color = TextPrimary,
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Black
+                )
+            }
 
             Button(
                 onClick = { showCreateTeamDialog = true },

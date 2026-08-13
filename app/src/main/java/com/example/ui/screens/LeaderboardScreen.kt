@@ -19,11 +19,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,7 +55,8 @@ fun LeaderboardScreen(
     timeframe: String,
     leaderboardType: String,
     onFilterChange: (timeframe: String, type: String) -> Unit,
-    getLeaderboardFlow: (timeframe: String, type: String) -> Flow<List<LeaderboardEntry>>
+    getLeaderboardFlow: (timeframe: String, type: String) -> Flow<List<LeaderboardEntry>>,
+    onBackClick: (() -> Unit)? = null
 ) {
     val entriesState = getLeaderboardFlow(timeframe, leaderboardType).collectAsState(initial = emptyList())
     val entries = entriesState.value
@@ -66,12 +69,23 @@ fun LeaderboardScreen(
     ) {
         Spacer(modifier = Modifier.height(12.dp))
 
-        Text(
-            text = "🏆 Global Leaderboard",
-            color = TextPrimary,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Black
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            if (onBackClick != null) {
+                IconButton(onClick = onBackClick) {
+                    Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                }
+                Spacer(modifier = Modifier.width(4.dp))
+            }
+            Text(
+                text = "🏆 Global Leaderboard",
+                color = TextPrimary,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Black
+            )
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
