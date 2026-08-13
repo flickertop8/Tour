@@ -1,0 +1,6 @@
+{
+  "name": "FF Tournament",
+  "description": "Esports tournament platform for Free Fire players with tournaments, teams, wallet, room info, live leaderboards, and rewards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
